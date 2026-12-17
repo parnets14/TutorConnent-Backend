@@ -38,7 +38,7 @@ async function main() {
     console.log('✅ Admin created successfully!');
     console.log('   Email:    admin@gmail.com');
     console.log('   Password: Admin123');
-    console.log('   URL:      http://localhost:8000/admin/login');
+    console.log('   URL:      https://tutorconnent-backend.onrender.com/admin/login');
     console.log('');
 
   } catch (err) {

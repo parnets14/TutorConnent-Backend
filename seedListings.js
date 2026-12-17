@@ -170,7 +170,7 @@ async function seed() {
 
     console.log('');
     console.log('Now tutors can browse listings at:');
-    console.log('  http://localhost:8000/tutor/listings');
+    console.log('  https://tutorconnent-backend.onrender.com/tutor/listings');
     console.log('');
 
   } catch (err) {
