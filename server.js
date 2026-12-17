@@ -16,13 +16,20 @@ connectDB().then(() => seedAdmin());
 app.use(helmet({
   crossOriginResourcePolicy: false,
 }));
+// Websites allowed to call this API from a browser.
+// Add more with CLIENT_URL (comma separated), e.g. CLIENT_URL=https://tutorsconnects.netlify.app
+// Requests with no Origin header (the mobile app, curl) are always allowed.
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:3001',
+  'http://localhost:5173',
+  'http://localhost:8000',
+  'https://tutorsconnects.netlify.app',
+  ...(process.env.CLIENT_URL || '').split(','),
+].map((o) => o.trim().replace(/\/$/, '')).filter(Boolean);
+
 app.use(cors({
-  origin: [
-    'https://tutorconnent-backend.onrender.com',
-    'http://localhost:3001',
-    'http://localhost:5173',
-    process.env.CLIENT_URL,
-  ].filter(Boolean),
+  origin: (origin, callback) => callback(null, !origin || allowedOrigins.includes(origin)),
   credentials: true,
 }));
 
